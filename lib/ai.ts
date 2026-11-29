@@ -1,5 +1,7 @@
 import 'server-only';
 import Groq from 'groq-sdk';
+import { getCurrentUser } from '@/lib/auth';
+import { buildPreferencesPrompt } from '@/lib/preferences';
 import { createClient } from '@/lib/supabase/server';
 
 export type ChatMessage = {
@@ -55,6 +57,12 @@ export async function getAssistantReply(history: ChatMessage[], mode: ChatMode):
   let systemPrompt = config.system_prompt;
   if (mode === 'nevera') {
     systemPrompt += `\n${FRIDGE_MODE_INSTRUCTIONS}`;
+  }
+
+  // Las preferencias del perfil (dieta, alergias y nivel) personalizan la respuesta.
+  const currentUser = await getCurrentUser();
+  if (currentUser) {
+    systemPrompt += `\n\n${buildPreferencesPrompt(currentUser)}`;
   }
 
   // Solo se envían los últimos mensajes para no pasarse del límite de tokens.
