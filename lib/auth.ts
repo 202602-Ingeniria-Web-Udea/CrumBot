@@ -38,3 +38,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     skillLevel: profile.skill_level,
   };
 });
+
+// Para las API Routes de administración: devuelve el usuario solo si es ADMIN.
+export async function getAdminUser(): Promise<CurrentUser | null> {
+  const currentUser = await getCurrentUser();
+  if (!currentUser || currentUser.role !== 'ADMIN') return null;
+  return currentUser;
+}
