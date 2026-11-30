@@ -4,6 +4,7 @@ Asistente de cocina con inteligencia artificial. Crumbot responde dudas de gastr
 
 - **Aplicación desplegada:** https://crumbot-mgoec1lp0-ude-a2.vercel.app
 - **Repositorio:** https://github.com/202602-Ingeniria-Web-Udea/CrumBot
+- **Video demostrativo:** https://youtu.be/NFOfBpWevU4
 
 ## Integrantes
 
