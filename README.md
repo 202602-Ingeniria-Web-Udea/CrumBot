@@ -2,7 +2,7 @@
 
 Asistente de cocina con inteligencia artificial. Crumbot responde dudas de gastronomía: recetas paso a paso, técnicas, sustitución de ingredientes, conversión de medidas y qué cocinar con lo que hay en la nevera.
 
-- **Aplicación desplegada:** _[enlace de vercel]_
+- **Aplicación desplegada:** https://crumbot-mgoec1lp0-ude-a2.vercel.app
 - **Repositorio:** https://github.com/202602-Ingeniria-Web-Udea/CrumBot
 
 ## Integrantes
