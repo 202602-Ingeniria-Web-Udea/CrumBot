@@ -1,69 +1,98 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { IconBook2, IconFridge, IconSalad } from '@tabler/icons-react';
+import { CrumbotLogo } from '@/components/crumbot-logo';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+
+const features = [
+  {
+    icon: <IconBook2 />,
+    title: 'Recetas y técnicas',
+    description: 'Pídele una receta paso a paso o pregúntale cómo hacer un buen sofrito, un caramelo o un arroz suelto.',
+  },
+  {
+    icon: <IconFridge />,
+    title: '¿Qué hay en mi nevera?',
+    description: 'Escribe los ingredientes que tienes y Crumbot te propone qué cocinar con ellos.',
+  },
+  {
+    icon: <IconSalad />,
+    title: 'Hecho a tu medida',
+    description: 'Guarda tu dieta, alergias y nivel de cocina para que las respuestas se adapten a ti.',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className='flex min-h-svh flex-1 flex-col'>
+      <header className='mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-10'>
+        <div className='flex items-center gap-2'>
+          <CrumbotLogo className='size-11' />
+          <span className='font-heading text-xl font-semibold'>Crumbot</span>
+        </div>
+        <Button variant='ghost' nativeButton={false} render={<Link href='/login' />}>
+          Iniciar sesión
+        </Button>
+      </header>
+
+      <section className='mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-5 py-10 sm:px-10 lg:grid-cols-2'>
+        <div className='flex flex-col items-start gap-5'>
+          <p className='rounded-full bg-secondary px-3 py-1 text-xs font-semibold uppercase tracking-widest text-secondary-foreground'>
+            Asistente de cocina con IA
           </p>
+          <h1 className='font-heading text-5xl font-semibold leading-tight tracking-tight sm:text-6xl'>
+            Cocina rico, <span className='text-primary'>sin complicarte.</span>
+          </h1>
+          <p className='max-w-md text-pretty text-lg leading-8 text-muted-foreground'>
+            Crumbot resuelve tus dudas de cocina: recetas, técnicas, sustituciones y qué preparar con lo que tienes a
+            mano.
+          </p>
+          <div className='flex flex-wrap gap-3'>
+            <Button size='lg' className='px-7' nativeButton={false} render={<Link href='/registro' />}>
+              Crear cuenta gratis
+            </Button>
+            <Button size='lg' variant='outline' className='px-7' nativeButton={false} render={<Link href='/login' />}>
+              Ya tengo cuenta
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className='crumbs-pattern rounded-3xl border p-6 sm:p-8'>
+          <div className='flex flex-col gap-3'>
+            <div className='ml-auto max-w-[80%] rounded-2xl rounded-br-sm bg-primary px-4 py-3 text-sm text-primary-foreground'>
+              Tengo arroz, huevos, cebolla y un tomate. ¿Qué hago?
+            </div>
+            <div className='flex max-w-[90%] gap-2'>
+              <CrumbotLogo className='size-8' />
+              <div className='rounded-2xl rounded-bl-sm border bg-card px-4 py-3 text-sm leading-6'>
+                <p className='font-semibold'>Arroz con huevo criollo</p>
+                <p className='text-muted-foreground'>
+                  Sofríe la cebolla y el tomate, agrega el arroz cocido y termina con los huevos revueltos. Listo en 15
+                  minutos.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className='mx-auto grid w-full max-w-6xl gap-4 px-5 pb-12 sm:px-10 md:grid-cols-3'>
+        {features.map((feature) => (
+          <Card key={feature.title}>
+            <CardContent className='flex flex-col gap-2'>
+              <div className='flex size-10 items-center justify-center rounded-lg bg-secondary text-primary [&_svg]:size-5'>
+                {feature.icon}
+              </div>
+              <h2 className='text-lg font-semibold'>{feature.title}</h2>
+              <p className='text-sm leading-6 text-muted-foreground'>{feature.description}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <footer className='border-t py-5 text-center text-xs text-muted-foreground'>
+        © 2026 Crumbot · Proyecto integrador de Ingeniería Web, Universidad de Antioquia
+      </footer>
+    </main>
   );
 }
