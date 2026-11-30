@@ -2,9 +2,7 @@
 
 Asistente de cocina con inteligencia artificial. Crumbot responde dudas de gastronomía: recetas paso a paso, técnicas, sustitución de ingredientes, conversión de medidas y qué cocinar con lo que hay en la nevera.
 
-Proyecto integrador del curso **Ingeniería Web** · Universidad de Antioquia · 2026-2 · Docente: Juan Pablo Arango.
-
-- **Aplicación desplegada:** _(pendiente: enlace de Vercel)_
+- **Aplicación desplegada:** _[enlace de vercel]_
 - **Repositorio:** https://github.com/202602-Ingeniria-Web-Udea/CrumBot
 
 ## Integrantes
