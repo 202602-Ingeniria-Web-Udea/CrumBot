@@ -64,6 +64,12 @@ Requisitos: Node.js 20 o superior, una cuenta de Supabase y una API key de Groq.
    update public.profiles set role = 'ADMIN' where email = 'tu-correo@ejemplo.com';
    ```
 
+   Para facilitar la calificación del trabajo, dejamos las siguientes credenciales con rol de administrador a disposición del profesor:
+
+    | Correo electrónico | Contraseña |
+    |---|---|
+    | admin@gmail.com | soyadmin123 |
+
 ## Configuración
 
 | Variable | Dónde se obtiene | Uso |
