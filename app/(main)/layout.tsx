@@ -28,8 +28,8 @@ export default async function MainLayout({ children }: Readonly<{ children: Reac
         </header>
         <div className='flex min-w-0 flex-1 flex-col gap-4 p-4'>
           {children}
-          <Toaster richColors position='top-right' />
         </div>
+        <Toaster richColors position='top-right' />
       </SidebarInset>
     </SidebarProvider>
   );
